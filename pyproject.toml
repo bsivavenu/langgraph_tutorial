@@ -1,7 +1,7 @@
 [project]
 name = "langgraph-tutorial"
 version = "0.1.0"
-description = "Add your description here"
+description = "Hands-on LangGraph notebooks: sequential, prompt-chaining and parallel workflows"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
