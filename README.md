@@ -6,11 +6,11 @@ Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.i
 
 | Notebook | What it shows | Needs API key |
 | --- | --- | --- |
-| [sequential_workflow.ipynb](sequential_workflow.ipynb) | Two steps in order: convert a temperature, then label it | No |
-| [llm_qa_workflow.ipynb](llm_qa_workflow.ipynb) | A single LLM node that answers a question | Yes |
-| [prompt_chaining_workflow.ipynb](prompt_chaining_workflow.ipynb) | Two chained LLM calls: blog outline, then blog | Yes |
-| [employees_analytics_workflow.ipynb](employees_analytics_workflow.ipynb) | Parallel workflow: yearly salary, bonus and project rating computed side by side, then summarized | No |
-| [essay_workflow.ipynb](essay_workflow.ipynb) | Parallel LLM workflow: three judges score an essay (language, analysis, clarity), then feedback is summarized and scores averaged. Uses structured output and a list reducer | Yes |
+| [1. sequential_workflow.ipynb](1.%20sequential_workflow.ipynb) | Two steps in order: convert a temperature, then label it | No |
+| [2. llm_qa_workflow.ipynb](2.%20llm_qa_workflow.ipynb) | A single LLM node that answers a question | Yes |
+| [3. prompt_chaining_workflow.ipynb](3.%20prompt_chaining_workflow.ipynb) | Two chained LLM calls: blog outline, then blog | Yes |
+| [4. employees_analytics_workflow.ipynb](4.%20employees_analytics_workflow.ipynb) | Parallel workflow: yearly salary, bonus and project rating computed side by side, then summarized | No |
+| [5. essay_workflow.ipynb](5.%20essay_workflow.ipynb) | Parallel LLM workflow: three judges score an essay (language, analysis, clarity), then feedback is summarized and scores averaged. Uses structured output and a list reducer | Yes |
 
 ## Concepts covered
 
@@ -38,5 +38,5 @@ Then open a notebook in VS Code and select the `.venv` kernel.
 
 ## Notes
 
-- The graph diagram in `employees_analytics_workflow.ipynb` is drawn by an online service, so it needs internet.
+- The graph diagram in `4. employees_analytics_workflow.ipynb` is drawn by an online service, so it needs internet.
 - The notebooks use the model name `gpt-6-luna`; change it to any chat model your key can access.
