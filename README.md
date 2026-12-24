@@ -1,6 +1,6 @@
 # langgraph_tutorial
 
-Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.io/langgraph/). They build up from a simple sequential graph to parallel workflows that use LLMs.
+Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.io/langgraph/). They build up from a simple sequential graph to parallel and conditional workflows that use LLMs.
 
 ## Notebooks
 
@@ -11,12 +11,15 @@ Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.i
 | [3. prompt_chaining_workflow.ipynb](3.%20prompt_chaining_workflow.ipynb) | Two chained LLM calls: blog outline, then blog | Yes |
 | [4. employees_analytics_workflow.ipynb](4.%20employees_analytics_workflow.ipynb) | Parallel workflow: yearly salary, bonus and project rating computed side by side, then summarized | No |
 | [5. essay_workflow.ipynb](5.%20essay_workflow.ipynb) | Parallel LLM workflow: three judges score an essay (language, analysis, clarity), then feedback is summarized and scores averaged. Uses structured output and a list reducer | Yes |
+| [6. content_moderation.ipynb](6.%20content_moderation.ipynb) | Conditional routing: approve, review or reject a post, first with keyword rules, then with an LLM | For the LLM part |
+| [7. Review_workflow.ipynb](7.%20Review_workflow.ipynb) | Conditional routing: thank a positive review, or diagnose a negative one and then write a reply | Yes |
 
 ## Concepts covered
 
 - **Sequential workflow:** nodes run one after another.
 - **Prompt chaining:** the output of one LLM call feeds the next.
 - **Parallel workflow:** fan-out from `START` to independent nodes, fan-in to a combining node.
+- **Conditional routing:** `add_conditional_edges` picks the next node from the state.
 - **Structured output:** a Pydantic schema forces the model to return typed fields.
 - **Reducers:** `Annotated[list, operator.add]` merges values written by parallel nodes.
 
