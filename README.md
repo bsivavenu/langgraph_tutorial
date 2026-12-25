@@ -1,6 +1,6 @@
 # langgraph_tutorial
 
-Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.io/langgraph/). They build up from a simple sequential graph to parallel and conditional workflows that use LLMs.
+Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.io/langgraph/). They build up from a simple sequential graph to parallel, conditional and iterative workflows that use LLMs.
 
 ## Notebooks
 
@@ -13,6 +13,7 @@ Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.i
 | [5. essay_workflow.ipynb](5.%20essay_workflow.ipynb) | Parallel LLM workflow: three judges score an essay (language, analysis, clarity), then feedback is summarized and scores averaged. Uses structured output and a list reducer | Yes |
 | [6. content_moderation.ipynb](6.%20content_moderation.ipynb) | Conditional routing: approve, review or reject a post, first with keyword rules, then with an LLM | For the LLM part |
 | [7. Review_workflow.ipynb](7.%20Review_workflow.ipynb) | Conditional routing: thank a positive review, or diagnose a negative one and then write a reply | Yes |
+| [8. Iterative_workflow.ipynb](8.%20Iterative_workflow.ipynb) | Loop: write a Facebook post, evaluate it and rewrite it until it is approved or the iteration limit is reached | Yes |
 
 ## Concepts covered
 
@@ -20,8 +21,9 @@ Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.i
 - **Prompt chaining:** the output of one LLM call feeds the next.
 - **Parallel workflow:** fan-out from `START` to independent nodes, fan-in to a combining node.
 - **Conditional routing:** `add_conditional_edges` picks the next node from the state.
+- **Iterative workflow:** an edge back to an earlier node creates a loop, with a limit on iterations.
 - **Structured output:** a Pydantic schema forces the model to return typed fields.
-- **Reducers:** `Annotated[list, operator.add]` merges values written by parallel nodes.
+- **Reducers:** `Annotated[list, operator.add]` merges values written by parallel nodes or appends them across loop iterations.
 
 ## Setup
 
