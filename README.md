@@ -14,6 +14,7 @@ Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.i
 | [6. content_moderation.ipynb](6.%20content_moderation.ipynb) | Conditional routing: approve, review or reject a post, first with keyword rules, then with an LLM | For the LLM part |
 | [7. Review_workflow.ipynb](7.%20Review_workflow.ipynb) | Conditional routing: thank a positive review, or diagnose a negative one and then write a reply | Yes |
 | [8. Iterative_workflow.ipynb](8.%20Iterative_workflow.ipynb) | Loop: write a Facebook post, evaluate it and rewrite it until it is approved or the iteration limit is reached | Yes |
+| [9. chatbot_workflow.ipynb](9.%20chatbot_workflow.ipynb) | A basic chatbot: one LLM node over a list of messages, run in an input loop. No memory between turns yet | Yes |
 
 ## Concepts covered
 
@@ -22,6 +23,7 @@ Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.i
 - **Parallel workflow:** fan-out from `START` to independent nodes, fan-in to a combining node.
 - **Conditional routing:** `add_conditional_edges` picks the next node from the state.
 - **Iterative workflow:** an edge back to an earlier node creates a loop, with a limit on iterations.
+- **Chat state:** a list of messages merged with the `add_messages` reducer.
 - **Structured output:** a Pydantic schema forces the model to return typed fields.
 - **Reducers:** `Annotated[list, operator.add]` merges values written by parallel nodes or appends them across loop iterations.
 
