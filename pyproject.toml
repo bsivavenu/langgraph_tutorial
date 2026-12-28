@@ -15,4 +15,5 @@ dependencies = [
     "pandas==2.3.3",
     "pydantic==2.10.4",
     "python-dotenv==1.2.2",
+    "streamlit>=1.69.0",
 ]
