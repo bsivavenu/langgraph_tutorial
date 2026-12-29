@@ -230,3 +230,8 @@ __marimo__/
 # local skill symlinks into .venv
 .agents/skills/
 .claude/skills/
+
+# local checkpoint databases (e.g. LangGraph SqliteSaver)
+*.sqlite
+*.sqlite-*
+*.db

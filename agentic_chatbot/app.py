@@ -28,11 +28,23 @@ if user_message := st.chat_input('Type here'):
     with st.chat_message('human'):
         st.markdown(user_message)
 
-    with st.chat_message('ai'):
-        with st.spinner('Thinking...'):
-            response = chat.invoke(
-                {'messages': [HumanMessage(content=user_message)]},
-                config=config,
-            )
-        st.markdown(response['messages'][-1].content)
+    # Two ways to show the reply. Keep one option active and the other commented out.
 
+    # Option 1: streaming (the reply appears piece by piece)
+    with st.chat_message('ai'):
+        # 'messages' mode yields the reply in pieces as the model writes it
+        stream = chat.stream(
+            {'messages': [HumanMessage(content=user_message)]},
+            config=config,
+            stream_mode='messages',
+        )
+        st.write_stream(chunk.content for chunk, metadata in stream)
+
+    # Option 2: no streaming (the whole reply appears at once)
+    # with st.chat_message('ai'):
+    #     with st.spinner('Thinking...'):
+    #         response = chat.invoke(
+    #             {'messages': [HumanMessage(content=user_message)]},
+    #             config=config,
+    #         )
+    #     st.markdown(response['messages'][-1].content)

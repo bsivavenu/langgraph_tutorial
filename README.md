@@ -1,6 +1,6 @@
 # langgraph_tutorial
 
-Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.io/langgraph/). They build up from a simple sequential graph to parallel, conditional and iterative workflows that use LLMs.
+Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.io/langgraph/). They build up from a simple sequential graph to parallel, conditional and iterative workflows that use LLMs, then a chatbot with persistence.
 
 ## Notebooks
 
@@ -14,7 +14,8 @@ Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.i
 | [6. content_moderation.ipynb](6.%20content_moderation.ipynb) | Conditional routing: approve, review or reject a post, first with keyword rules, then with an LLM | For the LLM part |
 | [7. Review_workflow.ipynb](7.%20Review_workflow.ipynb) | Conditional routing: thank a positive review, or diagnose a negative one and then write a reply | Yes |
 | [8. Iterative_workflow.ipynb](8.%20Iterative_workflow.ipynb) | Loop: write a Facebook post, evaluate it and rewrite it until it is approved or the iteration limit is reached | Yes |
-| [9. chatbot_workflow.ipynb](agentic_chatbot/9.%20chatbot_workflow.ipynb) ([script](agentic_chatbot/chatbot_workflow.py)) | A basic chatbot: one LLM node over a list of messages, run in an input loop. Remembers the conversation with a `MemorySaver` checkpointer and a `thread_id` | Yes |
+| [9. chatbot_workflow.ipynb](agentic_chatbot/9.%20chatbot_workflow.ipynb) ([script](agentic_chatbot/chatbot_workflow.py)) | A basic chatbot: one LLM node over a list of messages, run in an input loop. Remembers the conversation with a `MemorySaver` checkpointer and a `thread_id`, and inspects the saved state and its history | Yes |
+| [10. fault_tolerance_time_travel.ipynb](agentic_chatbot/10.%20fault_tolerance_time_travel.ipynb) | Resume a failed run, replay or change an old checkpoint and update state, with three examples (numbers, food delivery, trip booking), plus notes on production use | No |
 
 ## Concepts covered
 
@@ -23,6 +24,10 @@ Small, hands-on notebooks for learning [LangGraph](https://langchain-ai.github.i
 - **Parallel workflow:** fan-out from `START` to independent nodes, fan-in to a combining node.
 - **Conditional routing:** `add_conditional_edges` picks the next node from the state.
 - **Iterative workflow:** an edge back to an earlier node creates a loop, with a limit on iterations.
+- **Persistence:** a checkpointer saves the state at each step under a `thread_id`.
+- **Short-term memory:** a conversation is remembered within its thread.
+- **Fault tolerance:** `invoke(None, config)` resumes a failed run from the last saved step.
+- **Time travel:** run again from an old checkpoint, or change it with `update_state` to create a new branch.
 - **Chat state:** a list of messages merged with the `add_messages` reducer.
 - **Structured output:** a Pydantic schema forces the model to return typed fields.
 - **Reducers:** `Annotated[list, operator.add]` merges values written by parallel nodes or appends them across loop iterations.
@@ -42,6 +47,18 @@ OPENAI_API_KEY=your-key-here
 ```
 
 Then open a notebook in VS Code and select the `.venv` kernel.
+
+## Run the chatbot
+
+Both need the `.env` file above.
+
+```bash
+# in the terminal
+uv run python agentic_chatbot/chatbot_workflow.py
+
+# as a web app
+uv run streamlit run agentic_chatbot/app.py
+```
 
 ## Notes
 
