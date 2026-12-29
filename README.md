@@ -50,7 +50,7 @@ Then open a notebook in VS Code and select the `.venv` kernel.
 
 ## Run the chatbot
 
-Both need the `.env` file above.
+All of these need the `.env` file above.
 
 ```bash
 # in the terminal
@@ -58,6 +58,9 @@ uv run python agentic_chatbot/chatbot_workflow.py
 
 # as a web app
 uv run streamlit run agentic_chatbot/app.py
+
+# web app with a sidebar of past conversations
+uv run streamlit run agentic_chatbot/app_threads.py
 ```
 
 ## Notes
