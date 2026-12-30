@@ -235,3 +235,6 @@ __marimo__/
 *.sqlite
 *.sqlite-*
 *.db
+
+# SQLite chat history side files
+chatbot.db-*
