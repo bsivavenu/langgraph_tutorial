@@ -1,4 +1,7 @@
-"""Streamlit UI for the chatbot. Run: uv run streamlit run agentic_chatbot/app.py"""
+"""Streamlit UI for the chatbot.
+
+Run: uv run streamlit run agentic_chatbot/app_simple.py
+"""
 
 import uuid
 
@@ -7,9 +10,11 @@ from langchain_core.messages import HumanMessage
 
 from chatbot_workflow import build_chatbot
 
+
 @st.cache_resource
 def get_chatbot():
     return build_chatbot()
+
 
 chat = get_chatbot()
 st.title('LangGraph Chatbot')
@@ -28,7 +33,8 @@ if user_message := st.chat_input('Type here'):
     with st.chat_message('human'):
         st.markdown(user_message)
 
-    # Two ways to show the reply. Keep one option active and the other commented out.
+    # Two ways to show the reply.
+    # Keep one option active and the other commented out.
 
     # Option 1: streaming (the reply appears piece by piece)
     with st.chat_message('ai'):

@@ -1,7 +1,8 @@
 """Basic chatbot with LangGraph: START -> chat_node -> END.
 
 Type a question at the prompt. Type exit, quit or bye to stop.
-A MemorySaver checkpointer keeps the conversation history while the script runs.
+A MemorySaver checkpointer keeps the conversation history while the script
+runs.
 """
 
 from typing import Annotated, TypedDict
@@ -55,7 +56,10 @@ def main():
         if user_message.strip().lower() in ['exit', 'quit', 'bye']:
             break
         # the checkpointer adds this message to the thread's saved history
-        response = chat.invoke({'messages': [HumanMessage(content=user_message)]}, config=config)
+        response = chat.invoke(
+            {'messages': [HumanMessage(content=user_message)]},
+            config=config,
+        )
         print('AI:', response['messages'][-1].content)
 
 

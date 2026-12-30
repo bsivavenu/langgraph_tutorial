@@ -24,8 +24,8 @@ from langchain_core.messages import HumanMessage
 from chatbot_workflow import build_chatbot
 
 
-# cache_resource builds the graph once. Without it, every rerun would create a new
-# MemorySaver and the conversation history would be lost.
+# cache_resource builds the graph once. Without it, every rerun would create
+# a new MemorySaver and the conversation history would be lost.
 @st.cache_resource
 def get_chatbot():
     """Return the compiled chatbot graph."""
@@ -69,7 +69,8 @@ if 'thread_id' not in st.session_state:
 st.sidebar.title("My conversations")
 
 # start a new chat only if the current one has messages (avoids empty chats)
-if st.sidebar.button('New chat') and load_conversations(st.session_state['thread_id']):
+if (st.sidebar.button('New chat')
+        and load_conversations(st.session_state['thread_id'])):
     reset_chat()
 
 # one button per conversation, newest first; the title is the first question

@@ -1,19 +1,7 @@
-"""Streamlit chatbot with a sidebar of past conversations, like ChatGPT.
+"""Streamlit chatbot whose conversations are saved in chatbot.db.
 
 Run from the project root (needs OPENAI_API_KEY in .env):
     uv run streamlit run agentic_chatbot/app_db.py
-
-How it works:
-- The graph in chatbot_db_workflow.py saves each conversation under a thread_id,
-  using a SqliteSaver checkpointer. Messages are read from the checkpointer,
-  so there is no second copy to keep up to date.
-- Streamlit reruns this whole script after every click or message, so anything
-  that must survive a rerun is kept in st.session_state:
-    thread_id     the conversation that is open now
-    chat_threads  the saved thread_ids, plus those created in this session
-
-Conversations are saved in chatbot.db, in the folder you run the command from,
-so they are still there after a browser refresh or an app restart.
 """
 
 import uuid
@@ -23,38 +11,30 @@ from langchain_core.messages import HumanMessage
 
 from chatbot_db_workflow import build_chatbot
 
-
-# cache_resource builds the graph once and reuses it on every rerun
-@st.cache_resource
-def get_chatbot():
-    """Return the compiled chatbot graph."""
-    return build_chatbot()
-
-
-def generate_thread_id():
-    """Return a new unique id for a conversation."""
-    return str(uuid.uuid4())
-
-
-def add_thread(thread_id):
-    """Add a conversation to the sidebar list, if it is not there already."""
-    if thread_id not in st.session_state['chat_threads']:
-        st.session_state['chat_threads'].append(thread_id)
+chat = st.cache_resource(build_chatbot)()
 
 
 def reset_chat():
     """Start a new, empty conversation."""
-    st.session_state['thread_id'] = generate_thread_id()
-    add_thread(st.session_state['thread_id'])
+    st.session_state['thread_id'] = str(uuid.uuid4())
+    st.session_state['chat_threads'].append(st.session_state['thread_id'])
 
 
 def load_thread_ids():
     """Return the thread_ids saved in the database, oldest activity first."""
-    # list(None) yields the checkpoints of every thread, newest first
-    newest_first = dict.fromkeys(
-        saved.config['configurable']['thread_id'] for saved in chat.checkpointer.list(None)
-    )
-    return list(newest_first)[::-1]
+    thread_ids = []
+
+    # list(None) gives every checkpoint of every conversation, newest first
+    for checkpoint in chat.checkpointer.list(None):
+        thread_id = checkpoint.config['configurable']['thread_id']
+
+        # one conversation has many checkpoints, so add its id only once
+        if thread_id not in thread_ids:
+            thread_ids.append(thread_id)
+
+    # flip the list so the most recently used conversation is last
+    thread_ids.reverse()
+    return thread_ids
 
 
 def load_conversations(thread_id):
@@ -62,8 +42,6 @@ def load_conversations(thread_id):
     state = chat.get_state(config={'configurable': {'thread_id': thread_id}})
     return state.values.get('messages', [])
 
-
-chat = get_chatbot()
 
 # ---------- page and session setup ----------
 st.title('LangGraph Chatbot')
@@ -77,7 +55,8 @@ if 'thread_id' not in st.session_state:
 st.sidebar.title("My conversations")
 
 # start a new chat only if the current one has messages (avoids empty chats)
-if st.sidebar.button('New chat') and load_conversations(st.session_state['thread_id']):
+if (st.sidebar.button('New chat')
+        and load_conversations(st.session_state['thread_id'])):
     reset_chat()
 
 # one button per conversation, newest first; the title is the first question

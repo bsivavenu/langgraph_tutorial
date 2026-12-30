@@ -56,11 +56,23 @@ All of these need the `.env` file above.
 # in the terminal
 uv run python agentic_chatbot/chatbot_workflow.py
 
-# as a web app
-uv run streamlit run agentic_chatbot/app.py
+# as a simple web app
+uv run streamlit run agentic_chatbot/app_simple.py
 
 # web app with a sidebar of past conversations
 uv run streamlit run agentic_chatbot/app_threads.py
+
+# web app that saves conversations in a SQLite database
+uv run streamlit run agentic_chatbot/app_db.py
+```
+
+The first three forget conversations when they are stopped. `app_db.py` uses
+[chatbot_db_workflow.py](agentic_chatbot/chatbot_db_workflow.py), a `SqliteSaver`
+version of the chatbot, and keeps them in `chatbot.db`. That script also runs in
+the terminal:
+
+```bash
+uv run python agentic_chatbot/chatbot_db_workflow.py
 ```
 
 ## Notes

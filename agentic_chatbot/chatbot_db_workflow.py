@@ -1,9 +1,11 @@
 """Basic chatbot with LangGraph: START -> chat_node -> END.
 
 Type a question at the prompt. Type exit, quit or bye to stop.
-A SqliteSaver checkpointer saves the conversation history in chatbot.db across runs.
+A SqliteSaver checkpointer saves the conversation history in chatbot.db, so it
+is still there on the next run.
 """
 
+import sqlite3
 from typing import Annotated, TypedDict
 
 from dotenv import load_dotenv
@@ -12,7 +14,7 @@ from langchain_openai import ChatOpenAI
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
-import sqlite3
+
 # read OPENAI_API_KEY from the .env file
 load_dotenv()
 
@@ -21,6 +23,7 @@ model = ChatOpenAI(model='gpt-6-luna')
 # the chat history is saved in this file, so it survives restarts
 conn = sqlite3.connect('chatbot.db', check_same_thread=False)
 checkpoint = SqliteSaver(conn)
+
 
 class ChatState(TypedDict):
     # add_messages appends new messages instead of overwriting the list
@@ -58,7 +61,10 @@ def main():
         if user_message.strip().lower() in ['exit', 'quit', 'bye']:
             break
         # the checkpointer adds this message to the thread's saved history
-        response = chat.invoke({'messages': [HumanMessage(content=user_message)]}, config=config)
+        response = chat.invoke(
+            {'messages': [HumanMessage(content=user_message)]},
+            config=config,
+        )
         print('AI:', response['messages'][-1].content)
 
 
