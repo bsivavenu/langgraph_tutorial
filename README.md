@@ -75,6 +75,28 @@ the terminal:
 uv run python agentic_chatbot/chatbot_db_workflow.py
 ```
 
+## Evaluate the chatbot
+
+[evaluate_chatbot.py](agentic_chatbot/evaluate_chatbot.py) tests the chatbot from
+`chatbot_workflow.py` with [LangSmith](https://docs.smith.langchain.com/). It asks
+three questions and scores each reply in two ways: a text match, and an LLM that
+judges whether the answer is correct.
+
+Add your LangSmith key to `.env`, next to the OpenAI key:
+
+```
+LANGSMITH_API_KEY=your-langsmith-key
+```
+
+Then run:
+
+```bash
+uv run python agentic_chatbot/evaluate_chatbot.py
+```
+
+The terminal prints a link to the results. The questions are uploaded to a
+dataset named `chatbot-basics` on the first run only.
+
 ## Notes
 
 - The graph diagram in `4. employees_analytics_workflow.ipynb` is drawn by an online service, so it needs internet.
